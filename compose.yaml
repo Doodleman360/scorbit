@@ -1,0 +1,12 @@
+services:
+  scorbit:
+    build: .
+    image: scorbit:latest
+    container_name: scorbit
+    restart: unless-stopped
+    ports:
+      - "8003:8003"
+    volumes:
+      # creds.json must exist: without it the app prompts on stdin and crashes.
+      - ./creds.json:/app/creds.json:ro
+      - ./data:/app/data
